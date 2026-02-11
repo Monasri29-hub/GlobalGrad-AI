@@ -1,7 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
+import { calculateProfileCompletion } from '@/lib/auth';
 import { Button } from '@/components/ui/Button';
 import {
     BookmarkPlus, Calendar, TrendingUp, MessageCircle,
@@ -9,16 +12,35 @@ import {
 } from 'lucide-react';
 
 export default function DashboardPage() {
+    const router = useRouter();
+    const { user, isAuthenticated, isLoading } = useAuth();
+
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated) {
+            router.push('/login');
+        }
+    }, [isAuthenticated, isLoading, router]);
+
+    if (isLoading || !user) {
+        return (
+            <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+                <div className="text-white">Loading...</div>
+            </div>
+        );
+    }
+
+    const profileCompletion = user.profileCompletionPercentage || calculateProfileCompletion(user);
+
     // Mock data - in production, this would come from user's saved applications
-    const savedScholarships = [
+    const savedScholarships = user.savedScholarships || [];
+
+    const mockSavedScholarships = [
         { id: 'fulbright-usa', name: 'Fulbright Foreign Student Program', deadline: '2026-10-15', status: 'interested' },
         { id: 'erasmus-mundus', name: 'Erasmus Mundus Joint Master Degrees', deadline: '2027-01-15', status: 'preparing' },
         { id: 'daad-germany', name: 'DAAD Scholarships', deadline: '2026-08-31', status: 'applied' },
     ];
 
-    const profileCompletion = 60; // Mock profile completion percentage
-
-    const upcomingDeadlines = savedScholarships
+    const upcomingDeadlines = mockSavedScholarships
         .map(s => ({ ...s, daysLeft: Math.floor((new Date(s.deadline).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)) }))
         .sort((a, b) => a.daysLeft - b.daysLeft);
 
@@ -28,7 +50,7 @@ export default function DashboardPage() {
             <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h1 className="text-4xl font-display font-bold mb-2">
-                        Welcome Back! 👋
+                        Welcome Back, {user.name}! 👋
                     </h1>
                     <p className="text-xl text-indigo-100">
                         Track your scholarship applications and stay on top of deadlines
@@ -115,7 +137,7 @@ export default function DashboardPage() {
                                     </div>
                                 ) : (
                                     <div className="space-y-3">
-                                        {savedScholarships.map((scholarship) => (
+                                        {mockSavedScholarships.map((scholarship) => (
                                             <div
                                                 key={scholarship.id}
                                                 className="flex items-center justify-between p-4 bg-slate-900 border border-slate-700 rounded-xl hover:border-indigo-500 transition-all"
@@ -128,8 +150,8 @@ export default function DashboardPage() {
                                                             {new Date(scholarship.deadline).toLocaleDateString()}
                                                         </span>
                                                         <span className={`px-2 py-0.5 rounded text-xs font-medium ${scholarship.status === 'applied' ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
-                                                                scholarship.status === 'preparing' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                                                                    'bg-slate-700 text-slate-300 border border-slate-600'
+                                                            scholarship.status === 'preparing' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
+                                                                'bg-slate-700 text-slate-300 border border-slate-600'
                                                             }`}>
                                                             {scholarship.status.charAt(0).toUpperCase() + scholarship.status.slice(1)}
                                                         </span>
@@ -194,8 +216,8 @@ export default function DashboardPage() {
                                                 <div className="flex items-center justify-between text-xs">
                                                     <span className="text-slate-400">{new Date(item.deadline).toLocaleDateString()}</span>
                                                     <span className={`font-semibold px-2 py-1 rounded ${item.daysLeft <= 7 ? 'bg-red-500/20 text-red-400' :
-                                                            item.daysLeft <= 30 ? 'bg-amber-500/20 text-amber-400' :
-                                                                'bg-green-500/20 text-green-400'
+                                                        item.daysLeft <= 30 ? 'bg-amber-500/20 text-amber-400' :
+                                                            'bg-green-500/20 text-green-400'
                                                         }`}>
                                                         {item.daysLeft} days left
                                                     </span>
@@ -216,18 +238,18 @@ export default function DashboardPage() {
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Saved</span>
-                                        <span className="text-3xl font-bold text-indigo-400">{savedScholarships.length}</span>
+                                        <span className="text-3xl font-bold text-indigo-400">{mockSavedScholarships.length}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Applied</span>
                                         <span className="text-3xl font-bold text-green-400">
-                                            {savedScholarships.filter(s => s.status === 'applied').length}
+                                            {mockSavedScholarships.filter(s => s.status === 'applied').length}
                                         </span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">In Progress</span>
                                         <span className="text-3xl font-bold text-amber-400">
-                                            {savedScholarships.filter(s => s.status === 'preparing').length}
+                                            {mockSavedScholarships.filter(s => s.status === 'preparing').length}
                                         </span>
                                     </div>
                                 </div>

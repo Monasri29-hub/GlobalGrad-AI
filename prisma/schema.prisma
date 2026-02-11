@@ -1,0 +1,108 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Scholarship {
+  id              String   @id @default(uuid())
+  name            String
+  provider        String
+  country         String
+  field           String
+  degreeLevel     DegreeLevel
+  fundingType     FundingType
+  amount          Float?
+  currency        String?
+  deadline        DateTime
+  description     String   @db.Text
+  eligibility     Json
+  requirements    Json
+  benefits        Json
+  applicationUrl  String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  savedBy         SavedScholarship[]
+  applications    Application[]
+
+  @@index([country])
+  @@index([field])
+  @@index([degreeLevel])
+  @@index([fundingType])
+  @@index([deadline])
+}
+
+model User {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  passwordHash    String
+  fullName        String
+  profileData     Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  savedScholarships SavedScholarship[]
+  applications      Application[]
+}
+
+model SavedScholarship {
+  id              String   @id @default(uuid())
+  userId          String
+  scholarshipId   String
+  status          ApplicationStatus @default(INTERESTED)
+  notes           String?  @db.Text
+  createdAt       DateTime @default(now())
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship     Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scholarshipId])
+  @@index([userId])
+  @@index([scholarshipId])
+}
+
+model Application {
+  id              String   @id @default(uuid())
+  userId          String
+  scholarshipId   String
+  status          ApplicationStatus @default(DRAFT)
+  documents       Json?
+  submittedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship     Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([scholarshipId])
+  @@index([status])
+}
+
+enum DegreeLevel {
+  MASTERS
+  PHD
+  BOTH
+}
+
+enum FundingType {
+  FULL
+  PARTIAL
+}
+
+enum ApplicationStatus {
+  INTERESTED
+  PREPARING
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+}

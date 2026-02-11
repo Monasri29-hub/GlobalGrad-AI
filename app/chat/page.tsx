@@ -17,7 +17,7 @@ export default function ChatPage() {
             id: '1',
             role: 'assistant',
             content: "Hello! I'm your AI Admissions Concierge. I'm here to help you find the perfect scholarship and guide you through the application process. How can I assist you today?",
-            timestamp: new Date()
+            timestamp: new Date('2024-01-01') // Fixed date to prevent hydration issues
         }
     ]);
     const [input, setInput] = useState('');
@@ -44,17 +44,50 @@ export default function ChatPage() {
         setInput('');
         setIsLoading(true);
 
-        // Simulate AI response (in production, this would call the API)
-        setTimeout(() => {
+        try {
+            // Call the OpenAI API
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    messages: [...messages, userMessage].map(m => ({
+                        role: m.role,
+                        content: m.content,
+                    })),
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Failed to get response');
+            }
+
             const assistantMessage: Message = {
                 id: (Date.now() + 1).toString(),
                 role: 'assistant',
-                content: "I'd be happy to help you with that! This is a demo interface showing how our AI Concierge will work. In the production version, I'll provide personalized scholarship recommendations, help you prepare documents, and guide you through the application process. For now, please browse our scholarship database to find programs that match your profile!",
+                content: data.message,
                 timestamp: new Date()
             };
+
             setMessages(prev => [...prev, assistantMessage]);
+        } catch (error: any) {
+            console.error('Chat error:', error);
+
+            // Show error message to user
+            const errorMessage: Message = {
+                id: (Date.now() + 1).toString(),
+                role: 'assistant',
+                content: `⚠️ ${error.message || 'Sorry, I encountered an error. Please make sure your OpenAI API key is configured in the .env file.'}`,
+                timestamp: new Date()
+            };
+
+            setMessages(prev => [...prev, errorMessage]);
+        } finally {
             setIsLoading(false);
-        }, 1000);
+        }
     };
 
     const handlePromptClick = (prompt: string) => {
@@ -100,10 +133,7 @@ export default function ChatPage() {
                                             <span className="text-xs font-semibold text-indigo-400">AI Concierge</span>
                                         </div>
                                     )}
-                                    <p className="text-sm leading-relaxed">{message.content}</p>
-                                    <div className={`text-xs mt-2 ${message.role === 'user' ? 'text-indigo-200' : 'text-slate-400'}`}>
-                                        {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                    </div>
+                                    <p className="text-sm leading-relaxed whitespace-pre-line">{message.content}</p>
                                 </div>
                             </div>
                         ))}

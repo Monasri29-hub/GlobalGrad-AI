@@ -423,6 +423,424 @@ export const scholarships: Scholarship[] = [
         tags: ['China', 'Leadership', 'One-Year Program'],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'vanier-canada',
+        name: 'Vanier Canada Graduate Scholarships',
+        university: 'Various Canadian Universities',
+        country: 'Canada',
+        region: 'North America',
+        field: ['Health Sciences', 'Natural Sciences', 'Engineering', 'Social Sciences'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: false,
+            travel: false,
+            insurance: true,
+            description: 'CAD $50,000/year for 3 years + tuition coverage'
+        },
+        description: 'The Vanier CGS program aims to attract and retain world-class doctoral students and establish Canada as a global center of excellence in research and higher learning.',
+        eligibilityRequirements: {
+            degreeLevel: 'PhD',
+            minGPA: 3.5,
+            gpaScale: 4.0,
+            languageRequirements: [{
+                language: 'English/French',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: false },
+                    { name: 'TOEFL', minScore: '90', required: false }
+                ]
+            }],
+            otherCriteria: ['Academic excellence', 'Research potential', 'Leadership']
+        },
+        requiredDocuments: [
+            'Nomination by Canadian university',
+            'Research proposal',
+            'Three reference letters',
+            'Academic transcripts',
+            'Leadership statement'
+        ],
+        deadline: '2026-11-01',
+        applicationUrl: 'https://vanier.gc.ca/',
+        tags: ['Canada', 'PhD', 'Research Excellence'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'mext-japan',
+        name: 'MEXT Scholarship (Japanese Government)',
+        university: 'Various Japanese Universities',
+        country: 'Japan',
+        region: 'Asia',
+        field: ['All Fields'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: false,
+            travel: true,
+            insurance: false,
+            description: 'Full tuition + ¥144,000/month + airfare + Japanese language training'
+        },
+        description: 'The Japanese Government (MEXT) Scholarship offers international students the opportunity to study in Japan with full financial support.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            ageLimit: 35,
+            languageRequirements: [{
+                language: 'English/Japanese',
+                tests: [
+                    { name: 'JLPT', required: false }
+                ]
+            }]
+        },
+        requiredDocuments: [
+            'Application form',
+            'Research plan',
+            'Two recommendation letters',
+            'Academic transcripts',
+            'Health certificate',
+            'Passport copy'
+        ],
+        deadline: '2026-05-31',
+        applicationUrl: 'https://www.studyinjapan.go.jp/en/planning/scholarship/',
+        tags: ['Japan', 'Language Training', 'Full Coverage'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'orange-tulip-netherlands',
+        name: 'Orange Tulip Scholarship',
+        university: 'Various Dutch Universities',
+        country: 'Netherlands',
+        region: 'Europe',
+        field: ['Business', 'Engineering', 'Social Sciences', 'Arts'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: false,
+            travel: false,
+            insurance: false,
+            description: 'Full tuition + €10,000-€24,000 living allowance'
+        },
+        description: 'The Orange Tulip Scholarship Programme offers talented students from select countries the opportunity to study in the Netherlands.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            countries: ['Brazil', 'China', 'India', 'Indonesia', 'Mexico', 'Russia', 'South Korea', 'Thailand', 'Vietnam'],
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: true },
+                    { name: 'TOEFL', minScore: '90', required: true }
+                ]
+            }]
+        },
+        requiredDocuments: [
+            'Online application',
+            'Motivation letter',
+            'CV',
+            'Academic transcripts',
+            'Two recommendation letters',
+            'English proficiency proof'
+        ],
+        deadline: '2027-04-01',
+        applicationUrl: 'https://www.orangetulipscholarship.nl/',
+        tags: ['Netherlands', 'Select Countries', 'Business'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'swiss-government-excellence',
+        name: 'Swiss Government Excellence Scholarships',
+        university: 'Various Swiss Universities',
+        country: 'Switzerland',
+        region: 'Europe',
+        field: ['All Fields'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: false,
+            insurance: true,
+            description: 'Full tuition + CHF 1,920/month + housing allowance + health insurance'
+        },
+        description: 'The Swiss Government Excellence Scholarships promote international exchange and research cooperation between Switzerland and over 180 countries.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            languageRequirements: [{
+                language: 'English/German/French',
+                tests: [
+                    { name: 'Language certificate', required: true }
+                ]
+            }],
+            otherCriteria: ['Academic excellence', 'Research proposal required']
+        },
+        requiredDocuments: [
+            'Application form',
+            'Research proposal',
+            'Two recommendation letters',
+            'Academic transcripts',
+            'Language certificate',
+            'Motivation letter'
+        ],
+        deadline: '2026-12-01',
+        applicationUrl: 'https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html',
+        tags: ['Switzerland', 'Research', 'High Stipend'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'kgsp-korea',
+        name: 'Korean Government Scholarship Program (KGSP)',
+        university: 'Various Korean Universities',
+        country: 'South Korea',
+        region: 'Asia',
+        field: ['All Fields'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: true,
+            insurance: true,
+            description: 'Full tuition + KRW 900,000/month + settlement allowance + airfare + Korean language training'
+        },
+        description: 'KGSP offers international students the opportunity to conduct advanced studies at higher educational institutions in Korea for graduate degrees.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            ageLimit: 40,
+            minGPA: 2.64,
+            gpaScale: 4.0,
+            languageRequirements: [{
+                language: 'English/Korean',
+                tests: [
+                    { name: 'TOPIK', required: false },
+                    { name: 'IELTS', minScore: '5.5', required: false }
+                ]
+            }]
+        },
+        requiredDocuments: [
+            'Application form',
+            'Personal statement',
+            'Study plan',
+            'Two recommendation letters',
+            'Academic transcripts',
+            'Language proficiency certificate',
+            'Health certificate'
+        ],
+        deadline: '2026-03-31',
+        applicationUrl: 'https://www.studyinkorea.go.kr/en/sub/gks/allnew_invite.do',
+        tags: ['Korea', 'Language Training', 'Full Coverage'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'commonwealth-scholarship',
+        name: 'Commonwealth Scholarships',
+        university: 'Various UK Universities',
+        country: 'United Kingdom',
+        region: 'Europe',
+        field: ['All Fields'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: false,
+            travel: true,
+            insurance: false,
+            description: 'Full tuition + living allowance + airfare + thesis grant'
+        },
+        description: 'Commonwealth Scholarships are for students from low and middle income Commonwealth countries, for full-time Master\'s study in the UK.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            countries: ['Commonwealth countries - see list'],
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: true }
+                ]
+            }],
+            otherCriteria: ['Unable to afford UK studies without scholarship', 'Commitment to development']
+        },
+        requiredDocuments: [
+            'Online application',
+            'Supporting statement',
+            'Development impact statement',
+            'Two references',
+            'Academic transcripts',
+            'English language certificate'
+        ],
+        deadline: '2026-12-14',
+        applicationUrl: 'https://cscuk.fcdo.gov.uk/scholarships/',
+        tags: ['UK', 'Commonwealth', 'Development Focus'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'nz-development-scholarship',
+        name: 'New Zealand Development Scholarships',
+        university: 'Various New Zealand Universities',
+        country: 'New Zealand',
+        region: 'Oceania',
+        field: ['Development Studies', 'Agriculture', 'Health', 'Education'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: true,
+            insurance: true,
+            description: 'Full tuition + NZD 491/week + establishment allowance + travel + insurance'
+        },
+        description: 'New Zealand Development Scholarships enable people from developing countries to study in New Zealand, helping them gain knowledge and skills to support their country\'s development.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            countries: ['Developing countries in Asia, Africa, Latin America, Pacific'],
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: true }
+                ]
+            }],
+            otherCriteria: ['Must return to home country for 2 years']
+        },
+        requiredDocuments: [
+            'Online application',
+            'Academic transcripts',
+            'Two references',
+            'Personal statement',
+            'English test results',
+            'Employer endorsement'
+        ],
+        deadline: '2026-07-31',
+        applicationUrl: 'https://www.mfat.govt.nz/en/aid-and-development/scholarships/',
+        tags: ['New Zealand', 'Development', 'Pacific Focus'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'vlir-uos-belgium',
+        name: 'VLIR-UOS Scholarships',
+        university: 'Various Belgian Universities',
+        country: 'Belgium',
+        region: 'Europe',
+        field: ['Development Studies', 'Agriculture', 'Health', 'Environment'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: true,
+            insurance: true,
+            description: 'Full tuition + €1,200/month + housing + travel + insurance'
+        },
+        description: 'VLIR-UOS awards scholarships to students from 54 eligible countries in Africa, Asia and Latin America to follow an English-taught master programme at a Flemish university or university college in Belgium.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            countries: ['54 eligible countries - see VLIR-UOS list'],
+            workExperience: 'Preferred',
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: true },
+                    { name: 'TOEFL', minScore: '90', required: true }
+                ]
+            }]
+        },
+        requiredDocuments: [
+            'Online application',
+            'Motivation letter',
+            'CV',
+            'Two recommendation letters',
+            'Academic transcripts',
+            'English proficiency proof',
+            'Employer recommendation (if applicable)'
+        ],
+        deadline: '2027-02-28',
+        applicationUrl: 'https://www.vliruos.be/en/scholarships',
+        tags: ['Belgium', 'Development', 'Work Experience Valued'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'rotary-peace-fellowship',
+        name: 'Rotary Peace Fellowship',
+        university: 'Rotary Peace Centers Worldwide',
+        country: 'Multiple Countries',
+        region: 'Global',
+        field: ['Peace and Conflict Studies', 'International Relations', 'Development'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: true,
+            insurance: false,
+            description: 'Full tuition + living expenses + travel + internship funding'
+        },
+        description: 'Rotary Peace Fellowships cover tuition, fees, room and board, and all related expenses for master\'s degree students and professional certificate participants committed to peace and conflict resolution.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            workExperience: '3+ years in peace/development work',
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'TOEFL', minScore: '100', required: true },
+                    { name: 'IELTS', minScore: '7.0', required: true }
+                ]
+            }],
+            otherCriteria: ['Commitment to peace', 'Leadership potential', 'Not a Rotary member or employee']
+        },
+        requiredDocuments: [
+            'Online application',
+            'Essays on peace work',
+            'Three endorsements',
+            'Academic transcripts',
+            'CV',
+            'English proficiency scores'
+        ],
+        deadline: '2026-05-15',
+        applicationUrl: 'https://www.rotary.org/en/our-programs/peace-fellowships',
+        tags: ['Peace Studies', 'Global', 'Work Experience Required'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    },
+    {
+        id: 'aga-khan-foundation',
+        name: 'Aga Khan Foundation International Scholarship',
+        university: 'Universities Worldwide',
+        country: 'Multiple Countries',
+        region: 'Global',
+        field: ['All Fields'],
+        coverage: {
+            tuition: true,
+            stipend: true,
+            housing: true,
+            travel: false,
+            insurance: false,
+            description: '50% grant + 50% loan (interest-free) covering full costs'
+        },
+        description: 'The Aga Khan Foundation provides a limited number of scholarships each year for postgraduate studies to outstanding students from select developing countries who have no other means of financing their studies.',
+        eligibilityRequirements: {
+            degreeLevel: 'Master',
+            countries: ['Bangladesh', 'India', 'Pakistan', 'Afghanistan', 'Tajikistan', 'Syria', 'Egypt', 'Kenya', 'Tanzania', 'Uganda', 'Madagascar', 'Mozambique'],
+            minGPA: 3.0,
+            gpaScale: 4.0,
+            languageRequirements: [{
+                language: 'English',
+                tests: [
+                    { name: 'IELTS', minScore: '6.5', required: false }
+                ]
+            }],
+            otherCriteria: ['Financial need', 'Admission to reputable university', 'No other funding source']
+        },
+        requiredDocuments: [
+            'Online application',
+            'Academic records',
+            'Admission letters',
+            'Two recommendation letters',
+            'Financial information',
+            'Study plan',
+            'Employment history'
+        ],
+        deadline: '2026-03-31',
+        applicationUrl: 'https://www.akdn.org/our-agencies/aga-khan-foundation/international-scholarship-programme',
+        tags: ['Global', 'Financial Need', 'Select Countries'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
     }
 ];
 
